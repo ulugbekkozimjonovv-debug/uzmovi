@@ -1,0 +1,1497 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}UZMOVI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<style>
+        .topSwiper {
+            width: 100%;
+            padding: 30px 0;
+            overflow: hidden;
+        }
+        .topSwiper .swiper-slide {
+            width: 300px !important;
+            height: auto;
+        }
+    </style>
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+        .rank-number {
+            font-size: 195px;
+            font-weight: 900;
+            line-height: 1;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.22);
+            user-select: none;
+            pointer-events: none;
+            font-family: 'Arial Black', Impact, sans-serif;
+            letter-spacing: -10px;
+            transition: all 0.3s ease;
+        }
+        .movie-card-wrapper:hover .rank-number {
+            -webkit-text-stroke: 2px rgba(132, 204, 22, 0.65);
+            transform: scale(1.03);
+        }
+        .custom-nav-btn {
+            background: rgba(15, 19, 26, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.25s ease;
+        }
+        .custom-nav-btn:hover {
+            background: #84cc16;
+            color: #000000;
+            border-color: #84cc16;
+        }
+        .custom-nav-btn.swiper-button-disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .swiper-pagination-progressbar {
+            background: rgba(255, 255, 255, 0.1) !important;
+            height: 3px !important;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .swiper-pagination-progressbar-fill {
+            background: #84cc16 !important;
+        }
+
+        .login-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(2, 7, 12, 0.66);
+            backdrop-filter: blur(3px);
+        }
+        .login-modal.active { display: flex; }
+        .login-card {
+            width: min(520px, calc(100vw - 32px));
+            border: 1px solid #26303a;
+            border-radius: 22px;
+            background: #111a2b;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+            padding: 24px 32px 28px;
+            position: relative;
+        }
+        .login-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #26384a;
+            border-radius: 50%;
+            background: #17243a;
+            color: #aab5c6;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .login-card h2 {
+            margin: 6px 0 8px;
+            text-align: center;
+            font-size: 30px;
+            line-height: 1.15;
+            font-weight: 900;
+            color: #fff;
+        }
+        .login-subtitle {
+            margin: 0 0 20px;
+            text-align: center;
+            color: #8794a8;
+            font-size: 14px;
+        }
+        .login-field { margin-bottom: 14px; }
+        .login-field label {
+            display: block;
+            margin-bottom: 6px;
+            color: #9ba7b8;
+            font-size: 14px;
+        }
+        .login-field input {
+            width: 100%;
+            height: 58px;
+            box-sizing: border-box;
+            border: 1px solid #27384d;
+            border-radius: 13px;
+            background: #1a2740;
+            color: #e9edf4;
+            padding: 0 20px;
+            font-size: 15px;
+            outline: none;
+        }
+        .login-field input:focus {
+            border-color: #91bf35;
+            box-shadow: 0 0 0 2px rgba(145, 191, 53, 0.12);
+        }
+        .login-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: -2px 0 18px;
+            color: #d6dce6;
+            font-size: 14px;
+        }
+        .remember-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .remember-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: #91bf35;
+        }
+        .login-forgot,
+        .login-register {
+            color: #91bf35;
+            text-decoration: none;
+        }
+        .login-submit {
+            width: 100%;
+            height: 54px;
+            border: 0;
+            border-radius: 13px;
+            background: #91bf35;
+            color: #111;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .login-register-row {
+            margin: 12px 0 20px;
+            text-align: center;
+            color: #bdc5d1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .social-login button {
+            height: 64px;
+            border: 0;
+            border-radius: 12px;
+            background: #278fe5;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        @media(max-width:600px) {
+            .login-card { padding: 26px 20px 24px; }
+            .login-card h2 { font-size: 28px; }
+            .login-close { top: 16px; right: 16px; }
+            .login-subtitle { margin-bottom: 22px; }
+            .login-options { align-items: flex-start; }
+            .social-login { gap: 10px; }
+            .social-login button { height: 64px; font-size: 16px; }
+        }
+    </style>
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzmovi Navbar & Mega Dropdowns</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f14;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* Header (Navbar) */
+    .navbar {
+      background-color: #0f1419;
+      border-bottom: 1px solid #1e262e;
+      position: relative;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 900;
+      font-style: italic;
+      color: #ffffff;
+      letter-spacing: -1px;
+    }
+
+    .logo-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #76b82a;
+      margin: 0 2px;
+    }
+
+    .logo-play::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 10px solid #76b82a;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      margin-left: 3px;
+    }
+
+    /* Navigation Menu */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .nav-item {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: background-color 0.2s, color 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active .nav-link,
+    .nav-item.open .nav-link {
+      background-color: #2f3530;
+      color: #ffffff;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      border-bottom: 2px solid #88b848;
+    }
+
+    .arrow {
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid #cbd5e1;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Mega Dropdown Panel (Umumiy) */
+    .dropdown-panel {
+      position: absolute;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      width: 96%;
+      max-width: 1160px;
+      background-color: #0e141b;
+      border: 1px solid #1f2a36;
+      border-radius: 14px;
+      padding: 20px 28px 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      z-index: 99;
+    }
+
+    .dropdown-panel.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Yil va Mamlakat uchun biroz ixchamroq kenglik */
+    .dropdown-panel.compact {
+      max-width: 580px;
+    }
+
+    .dropdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #1f2933;
+    }
+
+    .dropdown-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .dropdown-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* Grid turlari */
+    .menu-grid {
+      display: grid;
+      gap: 16px 24px;
+      list-style: none;
+    }
+
+    .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .menu-grid a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s, transform 0.15s;
+    }
+
+    .menu-grid a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background-color: #64748b;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background-color 0.2s;
+    }
+
+    .menu-grid a:hover {
+      color: #93c94c;
+      transform: translateX(4px);
+    }
+
+    .menu-grid a:hover::before {
+      background-color: #93c94c;
+    }
+
+    /* Barcha davlatlar tugmasi */
+    .all-countries-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 12px 16px;
+      background-color: #131c1a;
+      border: 1px solid #485e36;
+      border-radius: 8px;
+      color: #a3d15a;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .all-countries-btn:hover {
+      background-color: #1b2820;
+      border-color: #88b848;
+    }
+
+    .all-countries-btn .chevron {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .all-countries-btn.expanded .chevron {
+      transform: rotate(180deg);
+    }
+
+    .extra-countries {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #1f2a36;
+    }
+
+    .extra-countries.show {
+      display: grid;
+    }
+
+    /* Kichik ekranlar */
+    @media (max-width: 900px) {
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .nav-menu { display: none; }
+    }
+
+    @media (max-width: 550px) {
+      .grid-5, .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#" class="logo">
+        UZM<span class="logo-play"></span>VI.com
+      </a>
+
+      
+      <ul class="nav-menu">
+        <li class="nav-item active">
+          <a href="#" class="nav-link">Bosh sahifa</a>
+        </li>
+        <li class="nav-item" data-dropdown="kinolar-menu">
+          <button type="button" class="nav-link">
+            Kinolar <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Seriallar</a>
+        </li>
+        <li class="nav-item" data-dropdown="janr-menu">
+          <button type="button" class="nav-link">
+            Janr <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item" data-dropdown="yil-menu">
+          <button type="button" class="nav-link">
+            Yil <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item" data-dropdown="mamlakat-menu">
+          <button type="button" class="nav-link">
+            Mamlakat <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Kino yangiliklari</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 1. JANRLAR DROPDOWN -->
+    <div class="dropdown-panel" id="janr-menu">
+      <div class="dropdown-header">
+        <span class="dropdown-title">Janrlar</span>
+        <span class="dropdown-subtitle">Kayfiyatingizga mos yo‘nalish</span>
+      </div>
+      <ul class="menu-grid grid-5">
+        <li><a href="#">Jangari</a></li>
+        <li><a href="#">Drama</a></li>
+        <li><a href="#">Komediya</a></li>
+        <li><a href="#">Melodrama</a></li>
+        <li><a href="#">Sarguzasht</a></li>
+        <li><a href="#">Qo‘rqinchli</a></li>
+        <li><a href="#">Tarixiy</a></li>
+        <li><a href="#">Klassika</a></li>
+        <li><a href="#">Fantastika</a></li>
+        <li><a href="#">Hayotiy</a></li>
+        <li><a href="#">Triller</a></li>
+        <li><a href="#">Detektiv</a></li>
+        <li><a href="#">Hujjatli film</a></li>
+        <li><a href="#">Anime</a></li>
+        <li><a href="#">Kriminal</a></li>
+        <li><a href="#">Fentezi</a></li>
+        <li><a href="#">Afsona</a></li>
+        <li><a href="#">Vester</a></li>
+        <li><a href="#">Musiqiy</a></li>
+      </ul>
+    </div>
+
+    <!-- 2. YILLAR DROPDOWN -->
+    <div class="dropdown-panel compact" id="yil-menu">
+      <div class="dropdown-header">
+        <span class="dropdown-title">Yillar</span>
+        <span class="dropdown-subtitle">Premyera yilini tanlang</span>
+      </div>
+      <ul class="menu-grid grid-4">
+        <li><a href="#">2026</a></li>
+        <li><a href="#">2025</a></li>
+        <li><a href="#">2024</a></li>
+        <li><a href="#">2023</a></li>
+        <li><a href="#">2022</a></li>
+        <li><a href="#">2021</a></li>
+        <li><a href="#">2020</a></li>
+        <li><a href="#">2019</a></li>
+        <li><a href="#">2018</a></li>
+        <li><a href="#">2017</a></li>
+        <li><a href="#">2016</a></li>
+        <li><a href="#">2015</a></li>
+        <li><a href="#">2014</a></li>
+        <li><a href="#">2013</a></li>
+        <li><a href="#">2012</a></li>
+        <li><a href="#">2011</a></li>
+        <li><a href="#">2010</a></li>
+      </ul>
+    </div>
+
+    <!-- 3. MAMLAKATLAR DROPDOWN -->
+    <div class="dropdown-panel compact" id="mamlakat-menu">
+      <div class="dropdown-header">
+        <span class="dropdown-title">Mamlakatlar</span>
+        <span class="dropdown-subtitle">Ishlab chiqaruvchi mamlakat</span>
+      </div>
+      <ul class="menu-grid grid-3">
+        <li><a href="#">Rossiya</a></li>
+        <li><a href="#">AQSH</a></li>
+        <li><a href="#">Turkiya</a></li>
+        <li><a href="#">Xitoy</a></li>
+        <li><a href="#">Hindiston</a></li>
+        <li><a href="#">Avstraliya</a></li>
+        <li><a href="#">Buyuk britaniya</a></li>
+        <li><a href="#">Janubiy Koreya</a></li>
+        <li><a href="#">Ukraina</a></li>
+        <li><a href="#">Qozog‘iston</a></li>
+        <li><a href="#">Fransiya</a></li>
+        <li><a href="#">Eron</a></li>
+        <li><a href="#">Yaponiya</a></li>
+        <li><a href="#">Ispaniya</a></li>
+        <li><a href="#">Meksika</a></li>
+        <li><a href="#">Belgiya</a></li>
+        <li><a href="#">O‘zbekiston</a></li>
+        <li><a href="#">Indoneziya</a></li>
+        <li><a href="#">Italiya</a></li>
+        <li><a href="#">Germaniya</a></li>
+        <li><a href="#">Kanada</a></li>
+        <li><a href="#">SSSR</a></li>
+        <li><a href="#">Shveytsariya</a></li>
+        <li><a href="#">Braziliya</a></li>
+        <li><a href="#">Polsha</a></li>
+        <li><a href="#">Bolgariya</a></li>
+        <li><a href="#">Shvetsiya</a></li>
+        <li><a href="#">Filippin</a></li>
+        <li><a href="#">Finlandiya</a></li>
+        <li><a href="#">Vengriya</a></li>
+        <li><a href="#">Yangi Zelandiya</a></li>
+        <li><a href="#">Tailand</a></li>
+        <li><a href="#">Daniya</a></li>
+        <li><a href="#">Malayziya</a></li>
+        <li><a href="#">Isroil</a></li>
+        <li><a href="#">Norvegiya</a></li>
+        <li><a href="#">Niderlandiya</a></li>
+        <li><a href="#">Argentina</a></li>
+        <li><a href="#">Avstriya</a></li>
+      </ul>
+
+      <!-- Qo'shimcha davlatlar (tugma bosilganda ochiladi) -->
+      <ul class="menu-grid grid-3 extra-countries" id="extraCountries">
+        <li><a href="#">Irlandiya</a></li>
+        <li><a href="#">Chexiya</a></li>
+        <li><a href="#">Portugaliya</a></li>
+        <li><a href="#">Misr</a></li>
+        <li><a href="#">Janubiy Afrika</a></li>
+        <li><a href="#">Kolumbiya</a></li>
+      </ul>
+
+      <button type="button" class="all-countries-btn" id="toggleCountriesBtn">
+        <span>Barcha davlatlar</span>
+        <span class="chevron">⌄</span>
+      </button>
+    </div>
+  </header>
+
+  <script>
+    const dropdownItems = document.querySelectorAll('.nav-item[data-dropdown]');
+    const dropdownPanels = document.querySelectorAll('.dropdown-panel');
+
+    // Hamma dropdownlarni yopish funksiyasi
+    function closeAllDropdowns() {
+      dropdownItems.forEach(item => item.classList.remove('open'));
+      dropdownPanels.forEach(panel => panel.classList.remove('show'));
+    }
+
+    // Menyu tugmalarini bosganda ochish / yopish
+    dropdownItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = item.getAttribute('data-dropdown');
+        const targetPanel = document.getElementById(targetId);
+
+        if (!targetPanel) return;
+
+        const isOpen = targetPanel.classList.contains('show');
+        closeAllDropdowns();
+
+        if (!isOpen) {
+          item.classList.add('open');
+          targetPanel.classList.add('show');
+        }
+      });
+    });
+
+    // "Barcha davlatlar" tugmasini ochish / yopish JS kodi
+    const toggleCountriesBtn = document.getElementById('toggleCountriesBtn');
+    const extraCountries = document.getElementById('extraCountries');
+
+    toggleCountriesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isExpanded = extraCountries.classList.toggle('show');
+      toggleCountriesBtn.classList.toggle('expanded', isExpanded);
+      toggleCountriesBtn.querySelector('span').textContent = isExpanded
+        ? 'Yopish'
+        : 'Barcha davlatlar';
+    });
+
+    // Tashqariga bosilganda yopish
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown-panel')) {
+        closeAllDropdowns();
+      }
+    });
+
+    // Esc tugmasi bosilganda yopish
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+    
+<body class="bg-[#0e1117] text-white font-sans">
+
+          
+        </div>
+
+        <div class="bg-[#0f131a] border-t border-b border-[#1c212c] py-4">
+            <div class="max-w-[1300px] mx-auto px-4">
+                <div class="flex justify-end mb-3">
+                    <div class="inline-flex items-center bg-[#181d27] border border-[#252c3a] rounded-full p-0.5 text-[11px] font-medium">
+                        <a href="#" class="px-4 py-1 rounded-full bg-[#2b3626] border border-[#84cc16] text-white">Tasodifiy</a>
+                        <a href="#" class="px-4 py-1 rounded-full text-gray-300 hover:text-white">Yangi</a>
+                        <a href="#" class="px-4 py-1 rounded-full text-gray-300 hover:text-white flex items-center gap-1"><span>♥</span> Ko‘p layk olganlar</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 overflow-x-auto pb-2 mb-2">
+                    {% for story in stories %}
+                    <a href="#" class="flex flex-col items-center w-[76px] shrink-0 group">
+                        <div class="w-[66px] h-[66px] rounded-full p-0.5 border-2 border-[#3b4252] group-hover:border-[#84cc16] mb-1.5 overflow-hidden">
+                            {% if story.img %}
+                            <img src="{{ story.img.url }}" alt="{{ story.story_nom }}" class="w-full h-full object-cover rounded-full">
+                            {% endif %}
+                        </div>
+                        <span class="text-[10px] font-semibold text-gray-300 group-hover:text-white truncate w-full text-center">{{ story.story_nom }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#12161f] py-4">
+            <div class="max-w-[1300px] mx-auto px-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center bg-[#1c212c] border border-[#2a3140] rounded-lg text-xs text-gray-300">
+                        {% if request.user.is_authenticated %}
+                        {% include "account_menu.html" %}
+                        {% else %}
+                        <button type="button" id="openLoginModal" class="px-3.5 py-2.5 hover:bg-[#252b38] hover:text-white flex items-center gap-1.5 border-r border-[#2a3140]"><span>👤</span> Kirish</button>
+                        
+                        <a href="{% url 'register' %}" class="px-3.5 py-2.5 hover:bg-[#252b38] hover:text-white">Ro'yxatdan o'tish</a>
+                        {% endif %}
+                    </div>  
+                </div>
+
+                <form method="GET" class="w-[460px] flex items-center bg-[#1c212c] border border-[#2a3140] rounded-lg px-3.5 py-2">
+                    <input type="text" name="q" placeholder="Qidirish..." class="w-full bg-transparent text-xs text-gray-200 placeholder-gray-500 italic focus:outline-none">
+                    <button type="submit" class="text-gray-400 hover:text-white text-sm pl-2">🔍</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1300px] mx-auto px-4 py-6">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<body class="bg-[#0b0f19] min-h-screen p-8 text-white font-sans">
+
+    <div class="flex items-center gap-3 mb-6 max-w-7xl mx-auto">
+        <div class="w-1.5 h-7 bg-green-400"></div>
+        <h2 class="text-2xl font-bold tracking-wide">Premyeralar</h2>
+    </div>
+
+    <div class="swiper mySwiper max-w-7xl mx-auto overflow-hidden py-4">
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide rounded-[35px] overflow-hidden relative flex items-end p-12 shadow-2xl bg-[#131824]" style="width: 1247px; height: 560px;">
+                <img src="https://images.uzmovi.net/2026-11-15/7ba6dd35d105253058be3ced8e16cb42.png" class="absolute inset-0 w-full h-full object-cover opacity-65">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/50 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <a href="#" class="w-20 h-20 rounded-full bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-2xl transition transform hover:scale-105 text-2xl">▶</a>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="text-xs font-semibold text-green-400 tracking-wider uppercase mb-3 block">YANGI PREMYERA</span>
+                    <h1 class="text-6xl font-extrabold tracking-wider mb-4">YIRTQICH YURAGI</h1>
+                    <div class="flex items-center gap-3 mb-4 text-sm font-medium">
+                        <span class="bg-[#1c2333]/90 px-3.5 py-1.5 rounded-lg text-gray-300">Triller</span>
+                        <span class="bg-amber-500/20 text-amber-400 px-3 py-1.5 rounded-lg border border-amber-500/30">12+</span>
+                        <span class="bg-yellow-500 text-black font-bold px-3 py-1.5 rounded-lg">IMDb 7.1</span>
+                    </div>
+                    <p class="text-base text-gray-300 line-clamp-2 mb-6 leading-relaxed">
+                        Maxsus bo'linma askari Jeyms Belmont va urushda jarohatlangan jangovar iti Odin Alyaskada kichik samolet yordamida sayohat qilishadi.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2.5 bg-green-400 hover:bg-green-500 text-black font-bold px-8 py-3.5 rounded-full text-base transition shadow-lg shadow-green-500/20">
+                        ▶ Tomosha qilish
+                    </a>
+                </div>
+            </div>
+
+            <div class="swiper-slide rounded-[35px] overflow-hidden relative flex items-end p-12 shadow-2xl bg-[#131824]" style="width: 1247px; height: 560px;">
+                <img src="https://images.uzmovi.net/2026-11-15/d5b65489ff318456e5b7ec482a5fbd7d.png" class="absolute inset-0 w-full h-full object-cover opacity-65">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/50 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <a href="#" class="w-20 h-20 rounded-full bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-2xl transition transform hover:scale-105 text-2xl">▶</a>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="text-xs font-semibold text-green-400 tracking-wider uppercase mb-3 block">FAN-TASTIKA</span>
+                    <h1 class="text-6xl font-extrabold tracking-wider mb-4">INTERSTELLAR 2</h1>
+                    <div class="flex items-center gap-3 mb-4 text-sm font-medium">
+                        <span class="bg-[#1c2333]/90 px-3.5 py-1.5 rounded-lg text-gray-300">Sarguzasht</span>
+                        <span class="bg-amber-500/20 text-amber-400 px-3 py-1.5 rounded-lg border border-amber-500/30">16+</span>
+                        <span class="bg-yellow-500 text-black font-bold px-3 py-1.5 rounded-lg">IMDb 8.6</span>
+                    </div>
+                    <p class="text-base text-gray-300 line-clamp-2 mb-6 leading-relaxed">
+                        Insoniyat yangi galaktikalarni o'zlashtirish jarayonida koinotning sirli qora tuynuklari ortida yashiringan sirlarga duch keladi.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2.5 bg-green-400 hover:bg-green-500 text-black font-bold px-8 py-3.5 rounded-full text-base transition shadow-lg shadow-green-500/20">
+                        ▶ Tomosha qilish
+                    </a>
+                </div>
+            </div>
+
+            <div class="swiper-slide rounded-[35px] overflow-hidden relative flex items-end p-12 shadow-2xl bg-[#131824]" style="width: 1247px; height: 560px;">
+                <img src="https://images.uzmovi.net/2026-11-18/7d1f407756d4a3d397eca4f209dafa0e.png" class="absolute inset-0 w-full h-full object-cover opacity-65">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/50 to-transparent"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <a href="#" class="w-20 h-20 rounded-full bg-white/90 hover:bg-white text-black flex items-center justify-center shadow-2xl transition transform hover:scale-105 text-2xl">▶</a>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="text-xs font-semibold text-green-400 tracking-wider uppercase mb-3 block">DETEKTIV</span>
+                    <h1 class="text-6xl font-extrabold tracking-wider mb-4">TUN SIRRI</h1>
+                    <div class="flex items-center gap-3 mb-4 text-sm font-medium">
+                        <span class="bg-[#1c2333]/90 px-3.5 py-1.5 rounded-lg text-gray-300">Detektiv</span>
+                        <span class="bg-amber-500/20 text-amber-400 px-3 py-1.5 rounded-lg border border-amber-500/30">18+</span>
+                        <span class="bg-yellow-500 text-black font-bold px-3 py-1.5 rounded-lg">IMDb 7.8</span>
+                    </div>
+                    <p class="text-base text-gray-300 line-clamp-2 mb-6 leading-relaxed">
+                        Katta shaharda sodir bo'lgan sirli jinoyat ortidan quvib, tajribali detektiv kutilmaganda o'zining o'tmishiga duch keladi.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2.5 bg-green-400 hover:bg-green-500 text-black font-bold px-8 py-3.5 rounded-full text-base transition shadow-lg shadow-green-500/20">
+                        ▶ Tomosha qilish
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="swiper-button-next !text-white !w-14 !h-14 !bg-[#1c2333]/90 hover:!bg-[#1c2333] !rounded-full !shadow-xl after:!text-lg"></div>
+        <div class="swiper-button-prev !text-white !w-14 !h-14 !bg-[#1c2333]/90 hover:!bg-[#1c2333] !rounded-full !shadow-xl after:!text-lg"></div>
+        <div class="swiper-pagination !relative !mt-8"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const swiper = new Swiper(".mySwiper", {
+            effect: "slide",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            spaceBetween: 40,
+            loop: true,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+    </script>
+
+
+
+  
+     
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<section class="w-full bg-[#0b0f17] py-10 px-6 overflow-hidden select-none">
+  <div class="max-w-7xl mx-auto">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-[#84cc16] font-bold text-[11px] tracking-widest uppercase block mb-1">
+          REAL VAQT REYTINGI
+        </span>
+        <h2 class="text-white text-3xl font-black tracking-tight mb-2">
+          TOP 10
+        </h2>
+        <p class="text-gray-400 text-xs">
+          Bugun, so'nggi 7 kun va 30 kunda eng ko'p tomosha qilinganlar.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-start md:items-end gap-2.5">
+        <div class="inline-flex bg-[#131822] p-1 rounded-lg border border-white/10" id="time-filters">
+          <button data-time="kunlik" class="filter-time-btn bg-[#84cc16] text-black font-bold text-xs px-3.5 py-1.5 rounded-md transition">
+            Kunlik
+          </button>
+          <button data-time="haftalik" class="filter-time-btn text-gray-300 hover:text-white font-medium text-xs px-3.5 py-1.5 rounded-md transition">
+            Haftalik
+          </button>
+          <button data-time="oylik" class="filter-time-btn text-gray-300 hover:text-white font-medium text-xs px-3.5 py-1.5 rounded-md transition">
+            Oylik
+          </button>
+        </div>
+
+        <div class="inline-flex bg-[#131822] p-1 rounded-lg border border-white/10" id="cat-filters">
+          <button data-cat="all" class="filter-cat-btn bg-[#84cc16] text-black font-bold text-xs px-3 py-1 rounded-md transition">
+            Aralash
+          </button>
+          <button data-cat="FILM" class="filter-cat-btn text-gray-300 hover:text-white font-medium text-xs px-3 py-1 rounded-md transition">
+            Kino
+          </button>
+          <button data-cat="SERIAL" class="filter-cat-btn text-gray-300 hover:text-white font-medium text-xs px-3 py-1 rounded-md transition">
+            Serial
+          </button>
+          <button data-cat="MULTFILM" class="filter-cat-btn text-gray-300 hover:text-white font-medium text-xs px-3 py-1 rounded-md transition">
+            Multfilm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="swiper topMoviesSwiper">
+        <div class="swiper-wrapper">
+          {% for movie in top_movies %}
+            <div class="swiper-slide" style="width: {% if movie.rank >= 10 %}285px{% else %}245px{% endif %};">
+              <a href="{% url 'orqa_detail' movie.id %}" class="relative flex items-end group cursor-pointer pt-6 {% if movie.rank >= 10 %}pl-24{% else %}pl-14{% endif %}">
+                <span class="absolute left-0 bottom-7 {% if movie.rank >= 10 %}text-[165px] tracking-tighter{% else %}text-[185px]{% endif %} font-black leading-none text-transparent pointer-events-none z-0" style="-webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.3);">
+                  {{ movie.rank }}
+                </span>
+                <div class="relative z-10 w-44">
+                  {% if movie.rank == 1 %}
+                    <svg class="w-8 h-8 text-[#a3e635] absolute -top-6 -left-3 -rotate-12 z-20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z" />
+                    </svg>
+                  {% endif %}
+                  <div class="relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#131822] shadow-lg">
+                    <img src="{{ movie.image }}" alt="{{ movie.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    {% if movie.rank == 1 %}
+                      <span class="absolute top-2.5 left-2.5 bg-[#84cc16] text-black font-extrabold text-[10px] px-2 py-0.5 rounded-full uppercase">
+                        TOP {{ movie.rank }}
+                      </span>
+                    {% endif %}
+                    <span class="absolute bottom-2.5 right-2.5 bg-black/80 text-white font-bold text-[10px] px-2 py-0.5 rounded uppercase border border-white/10">
+                      {{ movie.type }}
+                    </span>
+                  </div>
+                  <h3 class="mt-2.5 text-gray-200 group-hover:text-white font-medium text-xs leading-snug line-clamp-2 transition">
+                    {{ movie.title }}
+                  </h3>
+                </div>
+              </a>
+            </div>
+          {% empty %}
+            <div class="text-gray-400 text-sm py-10">TOP 10 kinolar admin paneldan qo‘shilmagan.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="button" class="top-prev absolute left-0 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-lg bg-black/80 hover:bg-[#84cc16] text-white hover:text-black flex items-center justify-center border border-white/10 transition disabled:opacity-0 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <button type="button" class="top-next absolute right-0 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-lg bg-black/80 hover:bg-[#84cc16] text-white hover:text-black flex items-center justify-center border border-white/10 transition disabled:opacity-0 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.topMoviesSwiper', {
+      slidesPerView: 'auto',
+      spaceBetween: 36,
+      grabCursor: true,
+      navigation: {
+        nextEl: '.top-next',
+        prevEl: '.top-prev',
+      },
+    });
+
+    function setupFilterGroup(selector) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-[#84cc16]', 'text-black', 'font-bold');
+            b.classList.add('text-gray-300', 'hover:text-white', 'font-medium');
+          });
+          btn.classList.remove('text-gray-300', 'hover:text-white', 'font-medium');
+          btn.classList.add('bg-[#84cc16]', 'text-black', 'font-bold');
+        });
+      });
+    }
+
+    setupFilterGroup('.filter-time-btn');
+    setupFilterGroup('.filter-cat-btn');
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<section class="w-full bg-[#0b0f17] py-10 px-6 overflow-hidden select-none">
+  <div class="max-w-7xl mx-auto">
+    
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <span class="w-1 h-5 bg-[#84cc16] rounded-full"></span>
+        <h2 class="text-white text-lg font-bold tracking-tight">
+          Seriallar
+        </h2>
+      </div>
+
+      <div class="serials-pagination !w-auto flex items-center gap-1.5"></div>
+    </div>
+
+    <div class="relative">
+      <div class="swiper serialsSwiper">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-19/d99790a41a00f5474f7995c39823e5b7.png" alt="Titanik" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+                <span class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-[#84cc16] text-black flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Titanik: Qon va po'lat serial uzbek o'zbek tilida onlayn...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-18/3bb657912650467d22bd89c37c761bbd.png" alt="Qayta turmush" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Imperatorning ikkinchi nikohi yohud Qayta turmush qurgan...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-17/f8da4109c9d85541e122f1c56ef18a9e.png" alt="Boja 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Boja 3-fasl / 3 mavsum premyera qozoq seriali uzbek...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-14/81e1d040c8d75565cae998740e3c7d05.png" alt="Uzuklar hukmdori" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+                <span class="absolute top-2.5 right-2.5 bg-purple-600/90 backdrop-blur-sm text-white font-bold text-[10px] px-2 py-0.5 rounded flex items-center gap-1 shadow">
+                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                  Premium
+                </span>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Uzuklar hukmdori Qudrat uzuklari 3 mavsum premyera serial...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-15/dd87f77ed984cf077036501fc1df86db.png" alt="Serial 5" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Yangi mavsum qiziqarli detektiv serial uzbek tilida...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-11/b1fad197cae54260c17c7db011b0299c.png" alt="Serial 6" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Koreya dramasi sevgi va taqdir seriali o'zbek tilida...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-10-17/ef9a9f1eaf3a20c0adcb8c270f55b7a9.png" alt="Serial 7" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Fantastika va sarguzasht serial 1-mavsum barcha qismlar...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-08/982905882f0b8ef7e9800e2d3ee4298c.png" alt="Serial 8" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Tarixiy jangari serial imperiya yuksalishi o'zbek tilida...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-11/b1fad197cae54260c17c7db011b0299c.png" alt="Serial 9" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Komediya serial oilaviy tomosha uchun uzbek tilida...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <div class="group cursor-pointer bg-[#131822] rounded-xl overflow-hidden border border-white/5 hover:border-white/10 transition flex flex-col">
+              <div class="relative aspect-[2/3] w-full overflow-hidden">
+                <img src="https://images.uzmovi.net/2026-11-08/982905882f0b8ef7e9800e2d3ee4298c.png" alt="Serial 10" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#131822] via-transparent to-transparent opacity-90"></div>
+              </div>
+              <div class="p-3 pt-1">
+                <h3 class="text-gray-200 group-hover:text-white font-semibold text-xs text-center leading-snug line-clamp-2 transition">
+                  Kriminal triller serial so'nggi qism premyera...
+                </h3>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button type="button" class="serials-prev absolute left-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-lg bg-black/75 hover:bg-[#84cc16] text-white hover:text-black flex items-center justify-center border border-white/10 transition disabled:opacity-0 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <button type="button" class="serials-next absolute right-2 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-lg bg-black/75 hover:bg-[#84cc16] text-white hover:text-black flex items-center justify-center border border-white/10 transition disabled:opacity-0 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .serials-pagination .swiper-pagination-bullet {
+    width: 6px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+    transition: all 0.3s ease;
+    margin: 0 !important;
+  }
+  .serials-pagination .swiper-pagination-bullet-active {
+    width: 14px;
+    background: #84cc16;
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.serialsSwiper', {
+      slidesPerView: 2,
+      spaceBetween: 16,
+      grabCursor: true,
+      breakpoints: {
+        640: {
+          slidesPerView: 3,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 4,
+          spaceBetween: 24,
+        },
+      },
+      navigation: {
+        nextEl: '.serials-next',
+        prevEl: '.serials-prev',
+      },
+      pagination: {
+        el: '.serials-pagination',
+        clickable: true,
+      },
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<section class="w-full bg-[#0b0f17] py-8 px-4 overflow-hidden select-none">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <div class="lg:col-span-6 flex flex-col gap-4">
+      
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-5 bg-[#84cc16] rounded-full"></span>
+        <h2 class="text-white text-base md:text-lg font-bold tracking-tight">
+          Multfilmlar
+        </h2>
+      </div>
+
+      <div class="bg-[#10151f] border border-white/10 rounded-2xl p-4 md:p-5 shadow-2xl relative">
+        <div class="relative swiper cartoonSwiper rounded-xl overflow-hidden group">
+          <div class="swiper-wrapper">
+
+            {% for cartoon in cartoon_movies %}
+            <div class="swiper-slide relative">
+              <a href="{% url 'cartoon_detail' cartoon.id %}" class="block">
+              <div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-gray-900 shadow-lg">
+                {% if cartoon.image %}
+                <img src="{{ cartoon.image.url }}" alt="{{ cartoon.title }}" class="w-full h-full object-cover">
+                {% endif %}
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-14 h-14 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white shadow-xl group-hover:scale-110 transition duration-300">
+                    <svg class="w-6 h-6 text-red-500 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              </div>
+              </a>
+            </div>
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+        <h3 class="mt-4 text-gray-200 hover:text-white font-medium text-xs md:text-sm text-left transition cursor-pointer">
+          {% if cartoon_movies %}
+            <a href="{% url 'cartoon_detail' cartoon_movies.0.id %}">{{ cartoon_movies.0.title }}</a>
+          {% endif %}
+        </h3>
+      </div>
+
+    </div>
+
+    <div class="lg:col-span-6 flex flex-col gap-4">
+      
+      <div class="bg-[#10151f] border border-white/10 rounded-2xl p-4 md:p-5 shadow-2xl text-left flex flex-col gap-4">
+        
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-[#84cc16] rounded-full"></span>
+            <div>
+              <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Kino olamidan</span>
+              <h2 class="text-white text-sm md:text-base font-bold tracking-tight">Kino yangiliklari</h2>
+            </div>
+          </div>
+          <a href="#" class="text-[#84cc16] hover:underline text-xs font-semibold flex items-center gap-1">
+            Barchasi <span>&rarr;</span>
+          </a>
+        </div>
+
+        {% if featured_news %}
+        <div class="group relative rounded-xl overflow-hidden bg-gray-900 border border-white/5 shadow-lg">
+          <div class="relative w-full aspect-[16/7]">
+            <img src="{{ featured_news.image.url }}" alt="{{ featured_news.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#10151f] via-black/40 to-transparent"></div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 flex flex-col gap-1.5">
+            <span class="bg-[#84cc16] text-black text-[10px] font-bold px-2 py-0.5 rounded uppercase w-max">{{ featured_news.category }}</span>
+            <h3 class="text-white text-xs md:text-sm font-bold leading-snug group-hover:text-[#84cc16] transition">
+              {{ featured_news.title }}
+            </h3>
+            <span class="text-[11px] text-gray-400 flex items-center gap-1 mt-0.5">
+              O'qish <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </span>
+          </div>
+        </div>
+        {% endif %}
+
+        {% if cartoon_movies_2 %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {% for cartoon in cartoon_movies_2 %}
+          <a href="{% url 'cartoon_two_detail' cartoon.id %}" class="bg-[#161c2b] border border-white/5 rounded-xl p-2.5 flex items-center gap-3 hover:border-[#84cc16]/60 transition">
+            <img src="{{ cartoon.image.url }}" alt="{{ cartoon.title }}" class="w-11 h-11 rounded-lg object-cover flex-shrink-0">
+            <div class="flex flex-col justify-center min-w-0 flex-1">
+              <span class="text-[10px] text-[#84cc16] font-medium">{{ cartoon.category }}</span>
+              <h4 class="text-gray-200 text-xs font-semibold truncate mt-0.5">
+                {{ cartoon.title }}
+              </h4>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Swiper('.cartoonSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      grabCursor: true,
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+    });
+  });
+</script>
+</div>
+
+{% if not request.user.is_authenticated %}
+<div id="loginModal" class="login-modal{% if messages %} active{% endif %}" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card">
+        <button type="button" id="closeLoginModal" class="login-close" aria-label="Yopish">&times;</button>
+        <h2 id="loginTitle">Tizimga kirish</h2>
+        <p class="login-subtitle">Profilga kirish uchun akkauntingizga kiring.</p>
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="mb-3 text-center text-sm text-red-400">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+            <div class="login-field">
+                <label for="loginEmail">Login yoki email manzil</label>
+                <input id="loginEmail" name="email" type="text" autocomplete="username">
+            </div>
+
+            <div class="login-field">
+                <label for="loginPassword">Parol</label>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password">
+            </div>
+
+            <div class="login-options">
+                <label class="remember-option">
+                    <input type="checkbox">
+                    <span>Eslab qolish</span>
+                </label>
+                <a href="#" class="login-forgot">Parolni tiklash</a>
+            </div>
+
+            <button type="submit" class="login-submit">Kirish</button>
+        </form>
+
+        <div class="login-register-row">
+            Akkautingiz yo'qmi? <a href="{% url 'register' %}" class="login-register">Ro'yxatdan o'tish</a>
+        </div>
+
+        <div class="social-login">
+            <button type="button">G Google</button>
+            <button type="button">Telegram</button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const modal = document.getElementById("loginModal");
+  const openButton = document.getElementById("openLoginModal");
+  const closeButton = document.getElementById("closeLoginModal");
+  const emailInput = document.getElementById("loginEmail");
+
+  if (!modal || !openButton || !closeButton || !emailInput) return;
+
+  function openLoginModal() {
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => emailInput.focus(), 0);
+  }
+
+  function closeLoginModal() {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  openButton.addEventListener("click", openLoginModal);
+  closeButton.addEventListener("click", closeLoginModal);
+
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) closeLoginModal();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && modal.classList.contains("active")) closeLoginModal();
+  });
+});
+</script>
+</body>
+</html> 
+
+

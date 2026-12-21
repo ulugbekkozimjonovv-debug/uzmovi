@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa - UZMOVI{% endblock %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Barcha Kinolar</h2>
+<div class="grid grid-cols-4 gap-4">
+    {% for movie in movies %}
+    <div class="bg-[#131720] p-3 rounded-lg border border-[#1f2430]">
+        <img src="{{ movie.img.url }}" alt="{{ movie.nomi }}" class="w-full h-48 object-cover rounded-md mb-2">
+        <h3 class="text-sm font-semibold">{{ movie.nomi }}</h3>
+        <p class="text-xs text-gray-400">{{ movie.categoriya.kiyno_Categoriyasi }}</p>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+

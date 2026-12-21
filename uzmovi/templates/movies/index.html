@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinolar - UZMOVI</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b0e14;
+            color: #f3f4f6;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+            padding: 32px 20px;
+        }
+
+        h1, h2, p {
+            margin-top: 0;
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0 28px;
+        }
+
+        .search input {
+            min-width: 0;
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #343b48;
+            border-radius: 8px;
+            background: #131720;
+            color: inherit;
+            font: inherit;
+        }
+
+        button {
+            padding: 0 18px;
+            border: 0;
+            border-radius: 8px;
+            background: #84bf43;
+            color: #10140b;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+            gap: 24px;
+        }
+
+        .current, .movie-list {
+            padding: 20px;
+            border: 1px solid #252b36;
+            border-radius: 12px;
+            background: #131720;
+        }
+
+        .current img {
+            width: min(100%, 360px);
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .movie-list {
+            align-self: start;
+        }
+
+        .movie-list ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .movie-list li + li {
+            border-top: 1px solid #252b36;
+        }
+
+        .movie-list a {
+            display: block;
+            padding: 12px 0;
+            color: #d7e6c6;
+            text-decoration: none;
+        }
+
+        .movie-list a:hover {
+            color: #a3e635;
+        }
+
+        .muted {
+            color: #aab3c0;
+        }
+
+        @media (max-width: 680px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Kinolar</h1>
+        <form class="search" method="get">
+            <input type="search" name="search" placeholder="Kino nomi yoki ID bo‘yicha qidiring" value="{{ request.GET.search }}">
+            <button type="submit">Qidirish</button>
+        </form>
+
+        <div class="layout">
+            <section class="current" aria-live="polite">
+                {% if current_movie %}
+                    <h2>{{ current_movie.title }}</h2>
+                    <img src="{{ current_movie.poster }}" alt="{{ current_movie.title }} poster">
+                    <p class="muted">{{ current_movie.short_name }} · ID: {{ current_movie.movie_id }}</p>
+                    <p><strong>Janr:</strong> {{ current_movie.genre }}</p>
+                    <p><strong>Mamlakat:</strong> {{ current_movie.country }}</p>
+                    <p><strong>Yil:</strong> {{ current_movie.year }}</p>
+                    <p><strong>Til:</strong> {{ current_movie.lang }}</p>
+                    <p><strong>Davomiyligi:</strong> {{ current_movie.duration }}</p>
+                    <p><strong>Yosh chegarasi:</strong> {{ current_movie.age }}</p>
+                {% else %}
+                    <h2>Kino topilmadi</h2>
+                    <p class="muted">Hozircha ko‘rsatiladigan kino yo‘q yoki qidiruv natija bermadi.</p>
+                {% endif %}
+            </section>
+
+            <aside class="movie-list">
+                <h2>Barcha kinolar</h2>
+                {% if movies %}
+                    <ul>
+                        {% for movie in movies %}
+                            <li>
+                                <a href="?id={{ movie.movie_id|urlencode }}">{{ movie.title }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">Kinolar hali qo‘shilmagan.</p>
+                {% endif %}
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

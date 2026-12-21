@@ -1,0 +1,99 @@
+<div class="relative" data-account-menu>
+    <button
+        type="button"
+        class="flex items-center gap-2 rounded-xl border border-[#2a3440] bg-[#12171d] px-2.5 py-1.5 text-left hover:bg-[#1b232d]"
+        aria-expanded="false"
+        aria-controls="accountDropdown"
+        data-account-toggle
+    >
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#465462] bg-[#1d2732] text-sm">👤</span>
+        <span class="flex min-w-0 flex-col">
+            <span class="text-[9px] font-bold tracking-wider text-gray-400">AKKAUNT</span>
+            <span class="max-w-[150px] truncate text-xs font-semibold text-white" title="{{ request.user.username }}">{{ request.user.username }}</span>
+        </span>
+        <span class="text-xs text-gray-400" aria-hidden="true">⌄</span>
+    </button>
+
+    <div
+        id="accountDropdown"
+        class="absolute left-0 top-full z-[100000] mt-2 hidden max-h-[80vh] w-[284px] overflow-y-auto rounded-2xl border border-[#2b3540] bg-[#0d131b] p-2 shadow-2xl shadow-black/70"
+        data-account-dropdown
+        role="menu"
+    >
+        <div class="flex items-center gap-3 px-2 py-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#465462] bg-[#1d2732]">👤</span>
+            <div class="min-w-0">
+                <div class="truncate text-xs font-semibold text-white">{{ request.user.username }}</div>
+                <div class="mt-1 text-[10px] text-slate-400">UZMOVI ID: {{ request.user.id }}</div>
+            </div>
+        </div>
+
+        <div class="my-2 border-t border-[#27313c]"></div>
+
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#303b47] bg-[#26313c] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>♛</span><span>Premium</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#252e38] bg-[#141b23] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>✦</span><span>UZMOVI AI</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#303b47] bg-[#26313c] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>➤</span><span>Super ilova — Premium</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#252e38] bg-[#141b23] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span class="text-lime-400">▣</span><span>Smart TV</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#303b47] bg-[#26313c] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>♟</span><span>Bildirishnomalar</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#252e38] bg-[#141b23] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>◴</span><span>Ko‘rishlar tarixi</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#303b47] bg-[#26313c] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>♡</span><span>Sevimlilar</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#252e38] bg-[#141b23] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>⚙</span><span>Sozlamalar</span>
+        </button>
+        <button type="button" class="flex w-full items-center gap-3 rounded-xl border border-[#303b47] bg-[#26313c] px-3 py-2.5 text-left text-xs text-slate-300 hover:text-white" role="menuitem">
+            <span>♧</span><span>Hamkorlik qilish</span>
+        </button>
+
+        <div class="my-2 border-t border-[#27313c]"></div>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="flex w-full items-center gap-3 rounded-xl border border-[#303b47] bg-[#26313c] px-3 py-2.5 text-left text-xs text-slate-300 hover:bg-[#3a252a] hover:text-white" role="menuitem">
+                <span class="text-red-400">⇥</span><span>Chiqish</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener("click", function(event) {
+    const accountMenu = document.querySelector("[data-account-menu]");
+    if (!accountMenu) return;
+
+    const toggle = accountMenu.querySelector("[data-account-toggle]");
+    const dropdown = accountMenu.querySelector("[data-account-dropdown]");
+
+    if (event.target.closest("[data-account-toggle]")) {
+        const isOpen = !dropdown.classList.contains("hidden");
+        dropdown.classList.toggle("hidden", isOpen);
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+    } else if (!accountMenu.contains(event.target)) {
+        dropdown.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key !== "Escape") return;
+    const toggle = document.querySelector("[data-account-toggle]");
+    const dropdown = document.querySelector("[data-account-dropdown]");
+    if (!toggle || !dropdown || dropdown.classList.contains("hidden")) return;
+    dropdown.classList.add("hidden");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+});
+</script>

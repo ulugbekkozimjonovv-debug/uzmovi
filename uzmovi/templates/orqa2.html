@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Dropdown Menu</title>
+
+<style>
+body {
+  background: #070b11;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.menu-box {
+  position: relative;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 42px;
+  left: -15px;
+  background: #0d151f;
+  border: 1px solid #26313d;
+  border-radius: 0 0 10px 10px;
+  padding: 16px;
+  z-index: 99999;
+  box-shadow: 0 10px 25px #0009;
+}
+
+.dropdown.active {
+  display: block;
+}
+
+.janr-menu { width: 500px; }
+.yil-menu { width: 300px; }
+.davlat-menu { width: 350px; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 17px 10px;
+}
+
+.yil-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.davlat-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.menu-grid a {
+  font-size: 11px;
+  color: #aeb9c7;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-grid a:hover {
+  color: #84bf43;
+}
+
+.menu-button {
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 15px 0;
+}
+
+@media(max-width:600px) {
+  .janr-menu { width: 320px; }
+  .yil-menu { width: 270px; }
+  .davlat-menu { width: 300px; }
+  .menu-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="flex items-center justify-center gap-8 h-[65px] border-b border-[#202a34]">
+  <img class="w-[200px] h-[63px]" src="https://uzmovi.net/images/logo.png?v=1787928669" alt="">
+  <a href="#" class="text-15px">Bosh sahifa</a>
+  <a href="#" class="text-15px">Kinolar</a>
+  <a href="#" class="text-15px">Seriallar</a>
+
+ 
+  <div class="menu-box">
+    <button class="menu-button" onclick="toggleDropdown(event, 'janr')">
+      Janr ⌄
+    </button>
+
+    <div id="janr" class="dropdown janr-menu">
+      <p class="text-xs font-bold mb-4">JANRLAR</p>
+      <div class="menu-grid">
+        <a href="#">Jangari</a>
+        <a href="#">Drama</a>
+        <a href="#">Komediya</a>
+        <a href="#">Melodrama</a>
+        <a href="#">Sarguzasht</a>
+        <a href="#">Qo‘rqinchli</a>
+        <a href="#">Tarixiy</a>
+        <a href="#">Fantastika</a>
+        <a href="#">Triller</a>
+
+        <a href="#">Detektiv</a>
+        <a href="#">Kriminal</a>
+        <a href="#">Anime</a>
+        <a href="#">Fentezi</a>
+        <a href="#">Hujjatli</a>
+        <a href="#">Musiqiy</a>
+
+
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="menu-box">
+    <button class="menu-button" onclick="toggleDropdown(event, 'yil')">
+      Yil ⌄
+    </button>
+
+    <div id="yil" class="dropdown yil-menu">
+      <p class="text-xs font-bold mb-4">YILLAR</p>
+      <div class="menu-grid yil-grid">
+        <a href="#">2026</a>
+        <a href="#">2025</a>
+        <a href="#">2024</a>
+        <a href="#">2023</a>
+        <a href="#">2022</a>
+        <a href="#">2021</a>
+        <a href="#">2020</a>
+        <a href="#">2019</a>
+        <a href="#">2018</a>
+        <a href="#">2017</a>
+        <a href="#">2016</a>
+        <a href="#">2015</a>
+        <a href="#">2014</a>
+        <a href="#">2013</a>
+        <a href="#">2012</a>
+        <a href="#">2011</a>
+        <a href="#">2010</a>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="menu-box">
+    <button class="menu-button" onclick="toggleDropdown(event, 'davlat')">
+        
+      Mamlakat ⌄
+    </button>
+
+    <div id="davlat" class="dropdown davlat-menu">
+      <p class="text-xs font-bold mb-4">MAMLAKATLAR</p>
+      <div class="menu-grid davlat-grid">
+        <a href="#">AQSH</a>
+        <a href="#">O‘zbekiston</a>
+        <a href="#">Turkiya</a>
+        <a href="#">Hindiston</a>
+        <a href="#">Rossiya</a>
+        <a href="#">Xitoy</a>
+        <a href="#">Yaponiya</a>
+        <a href="#">Fransiya</a>
+        <a href="#">Germaniya</a>
+        <a href="#">Kanada</a>
+        <a href="#">Janubiy Koreya</a>
+        <a href="#">Buyuk Britaniya</a>
+      </div>
+    </div>
+  </div>
+
+</nav>
+
+<script>
+function toggleDropdown(event, id) {
+  event.stopPropagation();
+
+  const selected = document.getElementById(id);
+  const isOpen = selected.classList.contains("active");
+
+  document.querySelectorAll(".dropdown").forEach(menu => {
+    menu.classList.remove("active");
+  });
+
+  if (!isOpen) {
+    selected.classList.add("active");
+  }
+}
+
+document.addEventListener("click", function() {
+  document.querySelectorAll(".dropdown").forEach(menu => {
+    menu.classList.remove("active");
+  });
+});
+
+document.querySelectorAll(".dropdown").forEach(menu => {
+  menu.addEventListener("click", function(event) {
+    event.stopPropagation();
+  });
+});
+</script>
+
+
+
+
+
+<div class="w-full bg-[#090d11] text-white font-sans select-none">
+    <div class="max-w-[1220px] mx-auto px-4 pt-5 pb-10">
+        
+        <div class="flex justify-end mb-4">
+            <div class="inline-flex items-center bg-[#12171d] p-1 rounded-full border border-[#1e252d] text-xs gap-1">
+                <button class="px-3.5 py-1.5 rounded-full bg-[#92b046] text-black font-semibold">
+                    Tasodifiy
+                </button>
+                <button class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white font-medium">
+                    Yangi
+                </button>
+                <button class="px-3.5 py-1.5 rounded-full text-gray-300 hover:text-white font-medium flex items-center gap-1.5">
+                    <span class="text-[11px]">🤍</span> Ko'p layk olganlar
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden mb-7">
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino1/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Yetti 7</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino2/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Dedpul 3 Dedp...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino3/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Yo'ldagi uy Ko...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino4/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Ajnabiy Muhojir</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino5/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Lanatlangan ro...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino6/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Medalyon tumor</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino7/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Urush va jang</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino8/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Tashrif</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino9/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Muhabbat mas...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino10/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Hech qachon t...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino11/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Fors tili saboql...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino12/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Qora ko'zgu oy...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino13/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Arra</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino14/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Los-Anjelesda...</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 min-w-[72px]">
+                <div class="w-[66px] h-[66px] rounded-full p-[2px] border border-[#6e7a88]">
+                    <img src="https://picsum.photos/seed/kino15/100/100" alt="" class="w-full h-full rounded-full object-cover">
+                </div>
+                <span class="text-[10px] text-gray-200 truncate w-[70px] text-center">Shang-Chi va o...</span>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#141a21] pb-7">
+            <div class="flex items-center gap-2">
+                <div class="inline-flex items-center bg-[#12171d] border border-[#222a33] rounded-xl p-1">
+                    {% if request.user.is_authenticated %}
+                    {% include "account_menu.html" %}
+                    {% else %}
+                    <a href="#" class="px-3.5 py-2 rounded-lg bg-[#1d242c] text-xs font-medium text-gray-200 flex items-center gap-1.5 hover:bg-[#262f3a]">
+                        <span class="text-[11px]">👤</span> Kirish
+                    </a>
+                 <a href="{% url 'register' %}" class="px-4 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-white">
+                        Ro'yxatdan o'tish
+                    </a>
+                    {% endif %}
+                </div>
+
+                <a href="#" class="w-[42px] h-[42px] rounded-xl bg-[#12171d] border border-[#222a33] flex items-center justify-center text-gray-400 hover:text-white text-sm">
+                    🔥
+                </a>
+                <a href="#" class="w-[42px] h-[42px] rounded-xl bg-[#12171d] border border-[#222a33] flex items-center justify-center text-gray-400 hover:text-white text-sm">
+                    🎞️
+                </a>
+                <a href="#" class="w-[42px] h-[42px] rounded-xl bg-[#12171d] border border-[#222a33] flex items-center justify-center text-gray-400 hover:text-white text-sm">
+                    ✉️
+                </a>
+                <a href="#" class="w-[42px] h-[42px] rounded-xl bg-[#12171d] border border-[#222a33] flex items-center justify-center text-gray-400 hover:text-white text-sm">
+                    ❕
+                </a>
+                <a href="#" class="w-[42px] h-[42px] rounded-xl bg-[#12171d] border border-[#222a33] flex items-center justify-center text-gray-400 hover:text-white text-sm">
+                    ⊞
+                </a>
+                <a href="#" class="w-[42px] h-[42px] rounded-xl bg-[#12171d] border border-[#222a33] flex items-center justify-center text-gray-400 hover:text-white text-sm">
+                    🪄
+                </a>
+            </div>
+
+            <div class="w-full md:w-[480px] bg-[#12171d] border border-[#222a33] rounded-2xl p-1.5 flex items-center justify-between">
+                <input type="text" placeholder="Kino nomi yoki kodi" class="w-full bg-transparent px-3.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none">
+                <button class="w-[36px] h-[36px] rounded-xl bg-[#1d242c] flex items-center justify-center text-gray-300 hover:text-white text-sm">
+                    🔍
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-gray-400 mt-7 mb-4">
+            <a href="#" class="hover:text-white">Bosh sahifa</a>
+            <span>›</span>
+            <a href="#" class="hover:text-white">Multfilm</a>
+            <span>›</span>
+            <span class="text-gray-300">GOAT: Katta orzular sari 2026 multfilm Uzbek O'zbek tilida Onlayn ko'rish</span>
+        </div>
+
+        <div class="flex items-start justify-between gap-4">
+            <div class="border-l-[4px] border-[#9ac332] pl-4">
+                <h1 class="text-2xl md:text-[32px] font-black tracking-wide uppercase leading-[1.2] text-white">
+                    {% if current_cartoon_two %}{{ current_cartoon_two.title }}{% elif current_cartoon %}{{ current_cartoon.title }}{% else %}GOAT: KATTA ORZULAR SARI 2026 MULTFILM UZBEK O'ZBEK{% endif %}<br>
+                    TILIDA ONLAYN KO'RISH
+                </h1>
+            </div>
+
+            <button class="w-[46px] h-[46px] rounded-full bg-[#151c23] border border-[#25303c] flex items-center justify-center text-[#9ac332] hover:bg-[#1e2730] shrink-0 text-base">
+                🔖
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="w-full bg-[#090d11] text-white font-sans select-none py-6">
+    <div class="max-w-[1220px] mx-auto px-4">
+        <div class="bg-[#12171d] border border-[#1e252d] rounded-3xl p-5">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                
+                <div class="lg:col-span-4 flex flex-col gap-3">
+                    <div class="relative w-full aspect-[2/3] rounded-2xl overflow-hidden border border-[#252e38]">
+                        {% if current_cartoon_two and current_cartoon_two.image %}
+                            <img src="{{ current_cartoon_two.image.url }}" alt="{{ current_cartoon_two.title }}" class="w-full h-full object-cover">
+                        {% elif current_cartoon and current_cartoon.image %}
+                            <img src="{{ current_cartoon.image.url }}" alt="{{ current_cartoon.title }}" class="w-full h-full object-cover">
+                        {% elif current_movie and current_movie.image %}
+                            <img src="{{ current_movie.image.url }}" alt="{{ current_movie.title }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-[#181f27] border border-[#232c36] rounded-xl py-2 px-2 text-center">
+                            <div class="text-[11px] font-bold text-[#f5c518]">
+                                IMDB <span class="text-sm font-black ml-0.5">6.9</span>
+                            </div>
+                            <div class="text-[10px] text-gray-400 mt-0.5">7 700 ovoz</div>
+                        </div>
+
+                        <div class="bg-[#181f27] border border-[#232c36] rounded-xl py-2 px-2 text-center">
+                            <div class="text-[10px] font-bold text-[#ff6600]">
+                                KINOPOISK <span class="text-sm font-black ml-0.5">7.4</span>
+                            </div>
+                            <div class="text-[10px] text-gray-400 mt-0.5">49 802 ovoz</div>
+                        </div>
+
+                        <div class="bg-[#181f27] border border-[#232c36] rounded-xl py-2 px-2 text-center">
+                            <div class="text-[11px] font-bold text-[#9ac332]">
+                                UZMOVI <span class="text-sm font-black ml-0.5">6.1</span>
+                            </div>
+                            <div class="text-[10px] text-gray-400 mt-0.5">33 ovoz</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 flex flex-col gap-3">
+                    
+                    <div class="bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                        <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1">NOMI</div>
+                        <div class="text-xs md:text-sm font-semibold text-gray-100">
+                            GOAT: Katta orzular sari 2026 multfilm Uzbek O'zbek tilida Onlayn ko'rish
+                        </div>
+                    </div>
+
+                    <div class="bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                        <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1">JANR</div>
+                        <div class="text-xs md:text-sm font-semibold text-gray-100">
+                            Multfilm / Sarguzasht / Komediya / Jangari / Tarjima kinolar / Oilaviy / Sport
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-8 bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                            <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1">DAVLATI</div>
+                            <div class="text-xs md:text-sm font-semibold text-gray-100">
+                                AQSH, Braziliya, Yaponiya, Singapur
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                            <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1">YILI</div>
+                            <div class="text-xs md:text-sm font-semibold text-gray-100">
+                                2026
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-8 bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                            <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1">TILI</div>
+                            <div class="text-xs md:text-sm font-semibold text-gray-100">
+                                o'zbekcha (Cyrillica)
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                            <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1">DAVOMIYLIGI</div>
+                            <div class="text-xs md:text-sm font-semibold text-gray-100">
+                                1soat 40daq
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-8 bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3 flex flex-col justify-center">
+                            <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-2">YOSH CHEGARASI</div>
+                            <div>
+                                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#1d4ed8] text-white text-xs font-extrabold">
+                                    6+
+                                </span>
+                            </div>
+                        </div>
+                        <div class="bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3">
+                            <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-1.5">QISQA VIDEOSI</div>
+                            <div class="inline-flex flex-col items-center">
+                                <div class="w-11 h-11 rounded-full p-[2px] border-2 border-[#9ac332]">
+                                    {% if current_movie and current_movie.image %}
+                                        <img src="{{ current_movie.image.url }}" alt="{{ current_movie.title }}" class="w-full h-full rounded-full object-cover">
+                                    {% endif %}
+                                </div>
+                                <span class="text-[9px] text-gray-300 mt-1">GOAT: Kat...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#181f27] border border-[#232c36] rounded-2xl px-4 py-3.5">
+                        <div class="text-[10px] font-bold text-[#9ac332] uppercase tracking-wider mb-2.5">FILM IJODKORLARI</div>
+                        
+                        <div class="flex flex-wrap items-center gap-6">
+                            <div>
+                                <div class="text-[9px] font-bold text-gray-400 uppercase mb-2">REJISSYORLAR</div>
+                                <div class="flex items-center gap-2">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <div class="w-10 h-10 rounded-full bg-[#222a35] border border-[#2c3744] flex items-center justify-center text-gray-400 text-xs">
+                                        👤
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-[9px] font-bold text-gray-400 uppercase mb-2">AKTYORLAR</div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=faces" alt="" class="w-10 h-10 rounded-full object-cover border border-[#2c3744]">
+                                    <div class="w-10 h-10 rounded-full bg-[#222a35] border border-[#2c3744] flex items-center justify-center text-gray-400 text-xs">
+                                        👤
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#181f27] border border-[#232c36] rounded-2xl p-2 grid grid-cols-10 gap-1.5">
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">1</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">2</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">3</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">4</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">5</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">6</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">7</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">8</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">9</span>
+                        </button>
+                        <button class="bg-[#12171d] hover:bg-[#222a35] border border-[#232c36] rounded-xl py-2 flex flex-col items-center justify-center transition">
+                            <span class="text-xs text-gray-400">★</span>
+                            <span class="text-[10px] font-bold text-gray-300 mt-0.5">10</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-[#181f27] border border-[#232c36] rounded-2xl px-5 py-4 mt-4">
+                <div class="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">QISQACHA</div>
+                <p class="text-xs md:text-sm text-gray-300 leading-relaxed">
+                    Echki Uill Xarris eng katta va eng kuchli hayvonlar ustunlik qiladigan kontakt sport turi bo'lgan tuzoqqa ovlash bo'yicha professional bo'lish uchun noyob imkoniyatga ega bo'ladi. Uning yangi jamoadoshlari ro'yxatida bunday kichik baliq borligidan xursand emaslar, ammo Uill bu sport turini butunlay o'zgartirishga qaror qildi.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if current_movie %}{{ current_movie.title }} — {% endif %}UZMOVI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #0b0e14;
+      color: #fff;
+      font-family: Inter, Arial, sans-serif;
+    }
+    .hero-slide {
+      display: none;
+      min-height: 520px;
+    }
+    .hero-slide.active {
+      display: block;
+      animation: hero-fade 420ms ease;
+    }
+    @keyframes hero-fade {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 9, 16, 0.92) 0%, rgba(6, 9, 16, 0.48) 42%, rgba(6, 9, 16, 0.12) 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .hero-slide {
+        min-height: 410px;
+      }
+      .hero-slide::after {
+        background: linear-gradient(0deg, rgba(6, 9, 16, 0.98) 0%, rgba(6, 9, 16, 0.55) 55%, rgba(6, 9, 16, 0.12) 100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="w-full bg-[#131720] border-b border-[#1f2430]">
+    <div class="max-w-[1200px] mx-auto px-4 h-[84px] flex items-center justify-between">
+      <a href="{% url 'home' %}" class="text-3xl font-black italic tracking-tighter flex items-center">
+        <span>UZM</span>
+        <span class="w-7 h-7 rounded-full border-4 border-[#84cc16] text-[#84cc16] flex items-center justify-center text-xs mx-0.5 not-italic">▶</span>
+        <span>VI.com</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-gray-300">
+        <a href="{% url 'home' %}" class="px-4 py-7 hover:text-white">Bosh sahifa</a>
+        {% for cat in categoriyalar %}
+          <a href="#" class="px-4 py-7 hover:text-white">{{ cat.kiyno_Categoriyasi }}</a>
+        {% endfor %}
+        <a href="#" class="px-4 py-7 hover:text-white">Seriallar</a>
+        <a href="#" class="px-4 py-7 hover:text-white">Janr</a>
+        <a href="#" class="px-4 py-7 hover:text-white">Yil</a>
+        <a href="#" class="px-4 py-7 hover:text-white">Mamlakat</a>
+        <a href="#" class="px-4 py-7 hover:text-white">Kino yangiliklari</a>
+      </nav>
+    </div>
+
+    <div class="bg-[#10141d] border-t border-[#1c212c]">
+      <div class="max-w-[1200px] mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button class="h-9 px-3 rounded-lg bg-[#1c212c] border border-[#2a3140] text-xs text-gray-300">Kirish</button>
+          <a href="{% url 'register' %}" class="h-9 px-3 flex items-center rounded-lg bg-[#1c212c] border border-[#2a3140] text-xs text-gray-300">Ro'yxatdan o'tish</a>
+        </div>
+        <form method="GET" action="{% url 'movie_view' %}" class="w-full max-w-[560px] flex items-center bg-[#1c212c] border border-[#2a3140] rounded-lg px-3.5 h-10">
+          <input type="text" name="search" placeholder="Kino nomi yoki ID kodi" class="w-full bg-transparent text-xs text-gray-300 italic focus:outline-none">
+          <button type="submit" class="text-gray-400">⌕</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  {% if current_movie %}
+  <main class="max-w-[900px] mx-auto px-4 py-10">
+    <div class="text-xs text-gray-500 mb-5">
+      <a href="{% url 'home' %}" class="hover:text-[#84cc16]">Bosh sahifa</a>
+      <span class="mx-1">/</span>
+      <span>{{ current_movie.get_content_type_display }}</span>
+      <span class="mx-1">/</span>
+      <span class="text-gray-300">{{ current_movie.title }}</span>
+    </div>
+
+    <h1 class="text-2xl md:text-3xl font-black uppercase leading-tight border-l-4 border-[#84cc16] pl-4 mb-7">
+      {{ current_movie.title }}
+    </h1>
+
+    <div class="bg-[#171c28] border border-[#252b38] rounded-xl p-5 md:p-6 grid md:grid-cols-[300px_1fr] gap-7">
+      <div>
+        <div class="relative rounded-lg overflow-hidden bg-[#10131b] shadow-xl">
+          {% if current_movie.image %}
+            <img src="{{ current_movie.image.url }}" alt="{{ current_movie.title }}" class="w-full aspect-[2/3] object-cover">
+          {% endif %}
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <div class="rounded-lg border border-[#293246] bg-[#1d2534] p-2 text-center">
+            <span class="block text-[9px] text-gray-400">IMDb</span>
+            <strong class="text-[#84cc16] text-sm">{{ current_movie.position|add:"7" }}</strong>
+          </div>
+          <div class="rounded-lg border border-[#293246] bg-[#1d2534] p-2 text-center">
+            <span class="block text-[9px] text-gray-400">Kinopoisk</span>
+            <strong class="text-[#84cc16] text-sm">{{ current_movie.position|add:"6" }}</strong>
+          </div>
+          <div class="rounded-lg border border-[#293246] bg-[#1d2534] p-2 text-center">
+            <span class="block text-[9px] text-gray-400">UZMOVI</span>
+            <strong class="text-[#84cc16] text-sm">{{ current_movie.position|add:"5" }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs">
+        <span class="inline-block text-[9px] tracking-widest font-bold text-[#84cc16] mb-2">Nomi</span>
+        <h2 class="font-bold mb-4">{{ current_movie.title }}</h2>
+
+        <div class="space-y-3">
+          <div class="border-b border-[#28303e] pb-3">
+            <span class="block text-[9px] text-[#84cc16] font-bold mb-1">Turi</span>
+            <span class="text-gray-200">{{ current_movie.get_content_type_display }}</span>
+          </div>
+          <div class="border-b border-[#28303e] pb-3">
+            <span class="block text-[9px] text-[#84cc16] font-bold mb-1">Davlat</span>
+            <span class="text-gray-200">AQSH, Buyuk Britaniya</span>
+          </div>
+          <div class="border-b border-[#28303e] pb-3">
+            <span class="block text-[9px] text-[#84cc16] font-bold mb-1">Yili</span>
+            <span class="text-gray-200">2026</span>
+          </div>
+          <div class="border-b border-[#28303e] pb-3">
+            <span class="block text-[9px] text-[#84cc16] font-bold mb-1">Tili</span>
+            <span class="text-gray-200">O'zbekcha</span>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <span class="text-[9px] text-[#84cc16] font-bold">Aktyorlar</span>
+          <div class="flex flex-wrap gap-3 mt-3">
+            {% for movie in top_movies|slice:':8' %}
+              <a href="{% url 'orqa_detail' movie.id %}" class="text-center">
+                {% if movie.image %}
+                  <img src="{{ movie.image.url }}" alt="{{ movie.title }}" class="w-12 h-12 rounded-full object-cover border-2 border-[#30384a]">
+                {% endif %}
+                <span class="block mt-1 text-[8px] text-gray-400 max-w-[52px] truncate">{{ movie.title }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  {% else %}
+  <main class="max-w-[900px] mx-auto px-4 py-20 text-center">
+    <h1 class="text-xl font-bold mb-3">Kino topilmadi</h1>
+    <p class="text-gray-400 text-sm mb-6">Admin panelda bunday kino mavjud emas yoki faol emas.</p>
+    <a href="{% url 'home' %}" class="inline-block bg-[#84cc16] text-black font-bold px-5 py-2.5 rounded-lg">Bosh sahifaga qaytish</a>
+  </main>
+  {% endif %}
+</body>
+</html>

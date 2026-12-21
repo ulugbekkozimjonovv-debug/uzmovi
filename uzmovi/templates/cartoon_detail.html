@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ cartoon.title }} - Multfilm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzmovi Navbar & Mega Dropdowns</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0f14;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    /* Header (Navbar) */
+    .navbar {
+      background-color: #0f1419;
+      border-bottom: 1px solid #1e262e;
+      position: relative;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 900;
+      font-style: italic;
+      color: #ffffff;
+      letter-spacing: -1px;
+    }
+
+    .logo-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #76b82a;
+      margin: 0 2px;
+    }
+
+    .logo-play::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 10px solid #76b82a;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      margin-left: 3px;
+    }
+
+    /* Navigation Menu */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      height: 100%;
+      gap: 6px;
+    }
+
+    .nav-item {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 18px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: background-color 0.2s, color 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active .nav-link,
+    .nav-item.open .nav-link {
+      background-color: #2f3530;
+      color: #ffffff;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      border-bottom: 2px solid #88b848;
+    }
+
+    .arrow {
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid #cbd5e1;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Mega Dropdown Panel (Umumiy) */
+    .dropdown-panel {
+      position: absolute;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      width: 96%;
+      max-width: 1160px;
+      background-color: #0e141b;
+      border: 1px solid #1f2a36;
+      border-radius: 14px;
+      padding: 20px 28px 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      z-index: 99;
+    }
+
+    .dropdown-panel.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Yil va Mamlakat uchun biroz ixchamroq kenglik */
+    .dropdown-panel.compact {
+      max-width: 580px;
+    }
+
+    .dropdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #1f2933;
+    }
+
+    .dropdown-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .dropdown-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* Grid turlari */
+    .menu-grid {
+      display: grid;
+      gap: 16px 24px;
+      list-style: none;
+    }
+
+    .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .menu-grid a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s, transform 0.15s;
+    }
+
+    .menu-grid a::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background-color: #64748b;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background-color 0.2s;
+    }
+
+    .menu-grid a:hover {
+      color: #93c94c;
+      transform: translateX(4px);
+    }
+
+    .menu-grid a:hover::before {
+      background-color: #93c94c;
+    }
+
+    /* Barcha davlatlar tugmasi */
+    .all-countries-btn {
+      margin-top: 22px;
+      width: 100%;
+      padding: 12px 16px;
+      background-color: #131c1a;
+      border: 1px solid #485e36;
+      border-radius: 8px;
+      color: #a3d15a;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .all-countries-btn:hover {
+      background-color: #1b2820;
+      border-color: #88b848;
+    }
+
+    .all-countries-btn .chevron {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .all-countries-btn.expanded .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Yashirilgan qo'shimcha davlatlar */
+    .extra-countries {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed #1f2a36;
+    }
+
+    .extra-countries.show {
+      display: grid;
+    }
+
+    /* Kichik ekranlar */
+    @media (max-width: 900px) {
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .nav-menu { display: none; }
+    }
+
+    @media (max-width: 550px) {
+      .grid-5, .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#" class="logo">
+        UZM<span class="logo-play"></span>VI.com
+      </a>
+
+      <!-- Menyu -->
+      <ul class="nav-menu">
+        <li class="nav-item active">
+          <a href="#" class="nav-link">Bosh sahifa</a>
+        </li>
+        <li class="nav-item" data-dropdown="kinolar-menu">
+          <button type="button" class="nav-link">
+            Kinolar <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Seriallar</a>
+        </li>
+        <li class="nav-item" data-dropdown="janr-menu">
+          <button type="button" class="nav-link">
+            Janr <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item" data-dropdown="yil-menu">
+          <button type="button" class="nav-link">
+            Yil <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item" data-dropdown="mamlakat-menu">
+          <button type="button" class="nav-link">
+            Mamlakat <span class="arrow"></span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">Kino yangiliklari</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 1. JANRLAR DROPDOWN -->
+    <div class="dropdown-panel" id="janr-menu">
+      <div class="dropdown-header">
+        <span class="dropdown-title">Janrlar</span>
+        <span class="dropdown-subtitle">Kayfiyatingizga mos yo‘nalish</span>
+      </div>
+      <ul class="menu-grid grid-5">
+        <li><a href="#">Jangari</a></li>
+        <li><a href="#">Drama</a></li>
+        <li><a href="#">Komediya</a></li>
+        <li><a href="#">Melodrama</a></li>
+        <li><a href="#">Sarguzasht</a></li>
+        <li><a href="#">Qo‘rqinchli</a></li>
+        <li><a href="#">Tarixiy</a></li>
+        <li><a href="#">Klassika</a></li>
+        <li><a href="#">Fantastika</a></li>
+        <li><a href="#">Hayotiy</a></li>
+        <li><a href="#">Triller</a></li>
+        <li><a href="#">Detektiv</a></li>
+        <li><a href="#">Hujjatli film</a></li>
+        <li><a href="#">Anime</a></li>
+        <li><a href="#">Kriminal</a></li>
+        <li><a href="#">Fentezi</a></li>
+        <li><a href="#">Afsona</a></li>
+        <li><a href="#">Vester</a></li>
+        <li><a href="#">Musiqiy</a></li>
+      </ul>
+    </div>
+
+    <!-- 2. YILLAR DROPDOWN -->
+    <div class="dropdown-panel compact" id="yil-menu">
+      <div class="dropdown-header">
+        <span class="dropdown-title">Yillar</span>
+        <span class="dropdown-subtitle">Premyera yilini tanlang</span>
+      </div>
+      <ul class="menu-grid grid-4">
+        <li><a href="#">2026</a></li>
+        <li><a href="#">2025</a></li>
+        <li><a href="#">2024</a></li>
+        <li><a href="#">2023</a></li>
+        <li><a href="#">2022</a></li>
+        <li><a href="#">2021</a></li>
+        <li><a href="#">2020</a></li>
+        <li><a href="#">2019</a></li>
+        <li><a href="#">2018</a></li>
+        <li><a href="#">2017</a></li>
+        <li><a href="#">2016</a></li>
+        <li><a href="#">2015</a></li>
+        <li><a href="#">2014</a></li>
+        <li><a href="#">2013</a></li>
+        <li><a href="#">2012</a></li>
+        <li><a href="#">2011</a></li>
+        <li><a href="#">2010</a></li>
+      </ul>
+    </div>
+
+    <!-- 3. MAMLAKATLAR DROPDOWN -->
+    <div class="dropdown-panel compact" id="mamlakat-menu">
+      <div class="dropdown-header">
+        <span class="dropdown-title">Mamlakatlar</span>
+        <span class="dropdown-subtitle">Ishlab chiqaruvchi mamlakat</span>
+      </div>
+      <ul class="menu-grid grid-3">
+        <li><a href="#">Rossiya</a></li>
+        <li><a href="#">AQSH</a></li>
+        <li><a href="#">Turkiya</a></li>
+        <li><a href="#">Xitoy</a></li>
+        <li><a href="#">Hindiston</a></li>
+        <li><a href="#">Avstraliya</a></li>
+        <li><a href="#">Buyuk britaniya</a></li>
+        <li><a href="#">Janubiy Koreya</a></li>
+        <li><a href="#">Ukraina</a></li>
+        <li><a href="#">Qozog‘iston</a></li>
+        <li><a href="#">Fransiya</a></li>
+        <li><a href="#">Eron</a></li>
+        <li><a href="#">Yaponiya</a></li>
+        <li><a href="#">Ispaniya</a></li>
+        <li><a href="#">Meksika</a></li>
+        <li><a href="#">Belgiya</a></li>
+        <li><a href="#">O‘zbekiston</a></li>
+        <li><a href="#">Indoneziya</a></li>
+        <li><a href="#">Italiya</a></li>
+        <li><a href="#">Germaniya</a></li>
+        <li><a href="#">Kanada</a></li>
+        <li><a href="#">SSSR</a></li>
+        <li><a href="#">Shveytsariya</a></li>
+        <li><a href="#">Braziliya</a></li>
+        <li><a href="#">Polsha</a></li>
+        <li><a href="#">Bolgariya</a></li>
+        <li><a href="#">Shvetsiya</a></li>
+        <li><a href="#">Filippin</a></li>
+        <li><a href="#">Finlandiya</a></li>
+        <li><a href="#">Vengriya</a></li>
+        <li><a href="#">Yangi Zelandiya</a></li>
+        <li><a href="#">Tailand</a></li>
+        <li><a href="#">Daniya</a></li>
+        <li><a href="#">Malayziya</a></li>
+        <li><a href="#">Isroil</a></li>
+        <li><a href="#">Norvegiya</a></li>
+        <li><a href="#">Niderlandiya</a></li>
+        <li><a href="#">Argentina</a></li>
+        <li><a href="#">Avstriya</a></li>
+      </ul>
+
+      <!-- Qo'shimcha davlatlar (tugma bosilganda ochiladi) -->
+      <ul class="menu-grid grid-3 extra-countries" id="extraCountries">
+        <li><a href="#">Irlandiya</a></li>
+        <li><a href="#">Chexiya</a></li>
+        <li><a href="#">Portugaliya</a></li>
+        <li><a href="#">Misr</a></li>
+        <li><a href="#">Janubiy Afrika</a></li>
+        <li><a href="#">Kolumbiya</a></li>
+      </ul>
+
+      <button type="button" class="all-countries-btn" id="toggleCountriesBtn">
+        <span>Barcha davlatlar</span>
+        <span class="chevron">⌄</span>
+      </button>
+    </div>
+  </header>
+
+  <script>
+    const dropdownItems = document.querySelectorAll('.nav-item[data-dropdown]');
+    const dropdownPanels = document.querySelectorAll('.dropdown-panel');
+
+    // Hamma dropdownlarni yopish funksiyasi
+    function closeAllDropdowns() {
+      dropdownItems.forEach(item => item.classList.remove('open'));
+      dropdownPanels.forEach(panel => panel.classList.remove('show'));
+    }
+
+    // Menyu tugmalarini bosganda ochish / yopish
+    dropdownItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const targetId = item.getAttribute('data-dropdown');
+        const targetPanel = document.getElementById(targetId);
+
+        if (!targetPanel) return;
+
+        const isOpen = targetPanel.classList.contains('show');
+        closeAllDropdowns();
+
+        if (!isOpen) {
+          item.classList.add('open');
+          targetPanel.classList.add('show');
+        }
+      });
+    });
+
+    // "Barcha davlatlar" tugmasini ochish / yopish JS kodi
+    const toggleCountriesBtn = document.getElementById('toggleCountriesBtn');
+    const extraCountries = document.getElementById('extraCountries');
+
+    toggleCountriesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isExpanded = extraCountries.classList.toggle('show');
+      toggleCountriesBtn.classList.toggle('expanded', isExpanded);
+      toggleCountriesBtn.querySelector('span').textContent = isExpanded
+        ? 'Yopish'
+        : 'Barcha davlatlar';
+    });
+
+    // Tashqariga bosilganda yopish
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown-panel')) {
+        closeAllDropdowns();
+      }
+    });
+
+    // Esc tugmasi bosilganda yopish
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+      }
+    });
+  </script>
+  
+
+</body>
+</html>
+<body class="min-h-screen bg-[#0b0f19] text-white">
+  <header class="border-b border-[#202a34] bg-[#11151d]">
+    <div class="mx-auto flex h-16 max-w-[1100px] items-center justify-between px-4">
+      <a href="{% url 'home' %}" class="text-xl font-black">
+        UZM<span class="text-[#84cc16]">MOVI</span>
+      </a>
+      <a href="{% url 'home' %}" class="text-xs text-gray-400 hover:text-white">Bosh sahifaga qaytish</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1100px] px-4 py-8">
+    <div class="mb-5 flex items-center gap-2 text-[11px] text-gray-500">
+      <a href="{% url 'home' %}" class="hover:text-[#84cc16]">Bosh sahifa</a>
+      <span>/</span>
+      <span>{{ cartoon.category }}</span>
+    </div>
+
+    <article class="grid gap-6 rounded-2xl border border-[#202735] bg-[#151b25] p-5 md:grid-cols-[280px_1fr]">
+      <img src="{{ cartoon.image.url }}" alt="{{ cartoon.title }}" class="aspect-[2/3] w-full rounded-xl object-cover">
+
+      <div>
+        <span class="inline-block rounded-full bg-[#84cc16] px-3 py-1 text-[10px] font-bold uppercase text-black">
+          {{ cartoon.category }}
+        </span>
+        <h1 class="mt-4 text-2xl font-black leading-tight">{{ cartoon.title }}</h1>
+        <p class="mt-3 text-xs text-gray-500">ID: {{ cartoon.id }}</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

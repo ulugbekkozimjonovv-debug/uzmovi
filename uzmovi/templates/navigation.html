@@ -1,0 +1,74 @@
+<style>
+    .site-nav {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 12px 30px;
+        background: #070b11;
+    }
+
+    .site-nav__logo {
+        height: 38px;
+        width: auto;
+    }
+
+    .site-nav__links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .site-nav__link {
+        color: #c7d0dc;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .site-nav__link:hover {
+        color: #84bf43;
+    }
+
+    .nav-dropdown {
+        position: relative;
+    }
+
+    .nav-dropdown__trigger {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+</style>
+
+<nav class="site-nav" aria-label="Asosiy navigatsiya">
+    <img
+        src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp"
+        alt="Uzmovi logo"
+        class="site-nav__logo"
+    >
+
+    <div class="site-nav__links">
+        <a class="site-nav__link" href="{% url 'home' %}">Bosh sahifa</a>
+        <a class="site-nav__link" href="#">Kinolar</a>
+        <a class="site-nav__link" href="#">Seriallar</a>
+        <a class="site-nav__link" href="#">Janr</a>
+        <a class="site-nav__link" href="#">Yil</a>
+        <a class="site-nav__link" href="#">Mamlakat</a>
+        <a class="site-nav__link" href="#">Kino yangiliklari</a>
+    </div>
+</nav>
+
+{% if story %}
+<section class="flex gap-3 items-center overflow-x-auto px-5 py-4 bg-[#070B11]">
+    {% for story_item in story %}
+    <article class="w-[90px] shrink-0 flex flex-col items-center gap-2 text-white">
+        {% if story_item.img %}
+        <img src="{{ story_item.img.url }}" class="rounded-full w-[68px] h-[68px] object-cover" alt="{{ story_item.story_nom }}">
+        {% endif %}
+        <span class="text-[11px] text-center">{{ story_item.story_nom }}</span>
+    </article>
+    {% endfor %}
+</section>
+{% endif %}
+

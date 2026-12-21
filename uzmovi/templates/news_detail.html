@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ article.title }} — Kinochi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #0e1014;
+      color: #e5e7eb;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .content-width {
+      width: min(100% - 32px, 1065px);
+      margin-inline: auto;
+    }
+    .news-slide {
+      height: clamp(300px, 58vw, 520px);
+    }
+    .popular-card {
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+    @media (max-width: 640px) {
+      .news-slide {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="border-b border-[#252830] bg-[#171a20]">
+    <div class="content-width flex min-h-12 items-center justify-between gap-6">
+      <a href="{% url 'home' %}" class="shrink-0 text-[25px] font-black tracking-tight text-white">
+        KIN<span class="text-yellow-400">◉</span>CHI
+      </a>
+      <nav class="hidden items-center gap-6 text-[11px] font-bold text-gray-200 md:flex">
+        <a href="#" class="hover:text-yellow-300">Marvel va DC kino olami</a>
+        <a href="#" class="hover:text-yellow-300">Gollivud olami</a>
+        <a href="#" class="hover:text-yellow-300">Bollivud olami</a>
+        <a href="#" class="hover:text-yellow-300">Treylerlar</a>
+        <a href="#" class="hover:text-yellow-300">Reyting</a>
+        <a href="#" class="hover:text-yellow-300">Yulduzlar hayoti</a>
+        <a href="#" class="hover:text-yellow-300">O'zbek kino</a>
+      </nav>
+      <div class="flex items-center gap-3 text-gray-300" aria-hidden="true">
+        <span>☼</span><span class="text-lg">⌕</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-width py-8">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,790px)_260px] lg:justify-between">
+      <article>
+        <header class="pb-5">
+          <h1 class="max-w-[760px] text-lg font-bold leading-tight text-gray-100 sm:text-2xl">{{ article.title }}</h1>
+          <div class="mt-5 flex items-center gap-5 text-[10px] font-semibold text-gray-400">
+            <span class="flex items-center gap-1.5">
+              <span class="text-blue-400">●</span>
+              {% if article.published_at %}
+                {{ article.published_at|date:"Y-m-d H:i" }}
+              {% else %}
+                {{ article.category }}
+              {% endif %}
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span>◉</span>
+              {{ article.views_count }}
+            </span>
+          </div>
+        </header>
+
+        <div class="relative news-slide overflow-hidden rounded-2xl bg-[#191c22]">
+          <img src="{{ article.image.url }}" alt="{{ article.title }}" class="h-full w-full object-cover">
+
+          {% if previous_article %}
+          <a href="{% url 'news_detail' previous_article.id %}" class="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-2xl text-white backdrop-blur-sm hover:bg-black/75" aria-label="Oldingi yangilik">
+            ‹
+          </a>
+          {% endif %}
+
+          {% if next_article %}
+          <a href="{% url 'news_detail' next_article.id %}" class="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-2xl text-white backdrop-blur-sm hover:bg-black/75" aria-label="Keyingi yangilik">
+            ›
+          </a>
+          {% endif %}
+        </div>
+
+        <div class="space-y-4 py-5 text-sm leading-7 text-gray-300">
+          {% for paragraph in article.paragraph_list %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        </div>
+      </article>
+
+      <aside class="hidden lg:block">
+        <h2 class="mb-4 text-[15px] font-bold text-gray-100">Ijtimoiy tarmoqlar</h2>
+        <div class="mb-7 flex items-center gap-6 text-gray-200">
+          <a href="#" aria-label="Instagram" class="text-2xl hover:text-pink-400">◎</a>
+          <a href="#" aria-label="Telegram" class="text-2xl hover:text-blue-400">➤</a>
+          <a href="#" aria-label="YouTube" class="rounded-md bg-red-600 px-2 py-1 text-xs font-black text-white">▶</a>
+          <a href="#" aria-label="TikTok" class="text-xl font-black hover:text-pink-400">♪</a>
+        </div>
+
+        <h2 class="mb-4 text-[15px] font-bold text-gray-100">Eng ko‘p o‘qilgan</h2>
+        <div class="space-y-2">
+          {% for item in popular_articles %}
+          <a href="{% url 'news_detail' item.id %}" class="popular-card flex gap-3 rounded-xl px-1 py-2 hover:bg-[#1d2129]">
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" class="h-14 w-14 shrink-0 rounded-md object-cover">
+            <div class="min-w-0">
+              <h3 class="line-clamp-2 text-[12px] font-bold leading-snug text-gray-100">{{ item.title }}</h3>
+              <p class="mt-1 text-[9px] font-semibold text-gray-500">● ID: {{ item.id }}</p>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

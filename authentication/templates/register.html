@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish - UZMOVI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#070b11] text-white flex items-center justify-center px-4">
+    <main class="w-full max-w-md rounded-2xl border border-[#202a34] bg-[#10141d] p-6 shadow-2xl">
+        <h1 class="mt-5 text-2xl font-bold">Ro'yxatdan o'tish</h1>
+        <p class="mt-2 text-sm text-gray-400">Yangi hisob yaratish uchun ma'lumotlarni kiriting.</p>
+
+        <form method="post" action="{% url 'register' %}" class="mt-6 space-y-4">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-300">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+            {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="mb-2 block text-sm text-gray-300">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="mt-2 text-xs text-red-300">{{ field.errors|striptags }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="w-full rounded-lg bg-[#84bf43] px-4 py-3 font-bold text-black hover:bg-[#96d34f]">
+                Davom Etish
+            </button>
+        </form>
+    </main>
+    <style>
+        form input {
+            width: 100%;
+            border: 1px solid #2a3140;
+            border-radius: 0.5rem;
+            background: #1c212c;
+            padding: 0.75rem;
+            color: white;
+            outline: none;
+        }
+        form input:focus {
+            border-color: #84bf43;
+        }
+    </style>
+</body>
+</html>
